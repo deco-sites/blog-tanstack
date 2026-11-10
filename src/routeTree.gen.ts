@@ -10,11 +10,6 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as SplatRouteImport } from './routes/$'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as DecoMetaRouteImport } from './routes/deco/meta'
-import { Route as DecoRenderRouteImport } from './routes/deco/render'
-import { Route as DecoInvokeSplatRouteImport } from './routes/deco/invoke.$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -26,24 +21,9 @@ const SplatRoute = SplatRouteImport.update({
   path: '/$',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DecoMetaRoute = DecoMetaRouteImport.update({
-  id: '/deco/meta',
-  path: '/deco/meta',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DecoRenderRoute = DecoRenderRouteImport.update({
-  id: '/deco/render',
-  path: '/deco/render',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DecoInvokeSplatRoute = DecoInvokeSplatRouteImport.update({
-  id: '/deco/invoke/$',
-  path: '/deco/invoke/$',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -51,61 +31,30 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/deco/meta': typeof DecoMetaRoute
-  '/deco/render': typeof DecoRenderRoute
-  '/deco/invoke/$': typeof DecoInvokeSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/deco/meta': typeof DecoMetaRoute
-  '/deco/render': typeof DecoRenderRoute
-  '/deco/invoke/$': typeof DecoInvokeSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/deco/meta': typeof DecoMetaRoute
-  '/deco/render': typeof DecoRenderRoute
-  '/deco/invoke/$': typeof DecoInvokeSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    | '/'
-    | '/$'
-    | '/sitemap.xml'
-    | '/deco/meta'
-    | '/deco/render'
-    | '/deco/invoke/$'
+  fullPaths: '/' | '/$' | '/sitemap.xml'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/$'
-    | '/sitemap.xml'
-    | '/deco/meta'
-    | '/deco/render'
-    | '/deco/invoke/$'
-  id:
-    | '__root__'
-    | '/'
-    | '/$'
-    | '/sitemap.xml'
-    | '/deco/meta'
-    | '/deco/render'
-    | '/deco/invoke/$'
+  to: '/' | '/$' | '/sitemap.xml'
+  id: '__root__' | '/' | '/$' | '/sitemap.xml'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   SplatRoute: typeof SplatRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
-  DecoMetaRoute: typeof DecoMetaRoute
-  DecoRenderRoute: typeof DecoRenderRoute
-  DecoInvokeSplatRoute: typeof DecoInvokeSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -124,32 +73,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SplatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/deco/meta': {
-      id: '/deco/meta'
-      path: '/deco/meta'
-      fullPath: '/deco/meta'
-      preLoaderRoute: typeof DecoMetaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/deco/render': {
-      id: '/deco/render'
-      path: '/deco/render'
-      fullPath: '/deco/render'
-      preLoaderRoute: typeof DecoRenderRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/deco/invoke/$': {
-      id: '/deco/invoke/$'
-      path: '/deco/invoke/$'
-      fullPath: '/deco/invoke/$'
-      preLoaderRoute: typeof DecoInvokeSplatRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -159,9 +87,6 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SplatRoute: SplatRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
-  DecoMetaRoute: DecoMetaRoute,
-  DecoRenderRoute: DecoRenderRoute,
-  DecoInvokeSplatRoute: DecoInvokeSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
