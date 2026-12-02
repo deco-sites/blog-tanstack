@@ -33,7 +33,7 @@ version). Bun is the package manager (`bun.lock`).
   script). Every section renders in `<section data-manifest-key>` (`src/views.tsx`), header included.
   `createDecoWorker` owns drafts, CMS redirects, Studio's CSP (`frame-ancestors`, `script-src`) and
   the security headers: don't hand-roll any of them. `src/edge/worker.ts` adds only the page cache
-  (a page with `x-deco-degraded` is never stored), HEAD as GET, and drops the `deco_segment` visitor
+  (a page with `x-deco-degraded` is never stored), HEAD as GET, and drops the `deco_vid` visitor
   cookie while the release saves no test.
 - `DECO_SITE` is deliberately not in `wrangler.jsonc`/`.env`: `deco check` then checks the committed
   `.deco/blocks`. Jobs that talk to Studio set it in their own env (`deco-schema-push.yml`).
