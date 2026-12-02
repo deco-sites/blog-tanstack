@@ -15,6 +15,8 @@ import type { Props as QuoteProps } from "../../sections/Blog/Post/Quote";
 import type { Props as StepsProps } from "../../sections/Blog/Post/Steps";
 import type { Props as VideoProps } from "../../sections/Blog/Post/Video";
 import type { Props as CustomBlockProps } from "../../sections/Blog/Post/CustomBlock";
+import type { Props as DefinitionProps } from "../../sections/Blog/Post/Definition";
+import type { Props as SummaryProps } from "../../sections/Blog/Post/Summary";
 import type { Props as DefaultBlockImageProps } from "./sections/blocks/BlockImage";
 import type { Props as DefaultCalloutProps } from "./sections/blocks/Callout";
 import type { Props as DefaultCardGroupProps } from "./sections/blocks/CardGroup";
@@ -156,6 +158,8 @@ export type PostBodyBlock =
 	| { component: "post-call-to-action"; props: CallToActionProps }
 	| { component: "post-faq"; props: FaqProps }
 	| { component: "post-custom-block"; props: CustomBlockProps }
+	| { component: "post-summary"; props: SummaryProps }
+	| { component: "post-definition"; props: DefinitionProps }
 	| { component: "post-default-image"; props: DefaultBlockImageProps }
 	| { component: "post-default-callout"; props: DefaultCalloutProps }
 	| { component: "post-default-card-group"; props: DefaultCardGroupProps }

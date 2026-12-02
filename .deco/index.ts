@@ -83,6 +83,8 @@ const postDivider = postBlock("post-divider");
 const postCallToAction = postBlock("post-call-to-action");
 const postFaq = postBlock("post-faq");
 const postCustomBlock = postBlock("post-custom-block");
+const postSummary = postBlock("post-summary");
+const postDefinition = postBlock("post-definition");
 
 const postDefaultImage = postBlock("post-default-image");
 const postDefaultCallout = postBlock("post-default-callout");
@@ -152,6 +154,8 @@ export default {
   "site/sections/Blog/Post/CallToAction.tsx": postCallToAction,
   "site/sections/Blog/Post/Faq.tsx": postFaq,
   "site/sections/Blog/Post/CustomBlock.tsx": postCustomBlock,
+  "site/sections/Blog/Post/Summary.tsx": postSummary,
+  "site/sections/Blog/Post/Definition.tsx": postDefinition,
 
   // Post body blocks: the blog app's defaults (v7: blog/sections/blocks/*)
   "blog/sections/blocks/BlockImage.tsx": postDefaultImage,

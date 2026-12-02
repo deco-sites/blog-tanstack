@@ -1,7 +1,7 @@
 {
   "major": 1,
   "blocksMajor": 8,
-  "version": "8.18.0",
+  "version": "8.23.1",
   "namespace": "site",
   "site": "blog-tanstack",
   "manifest": {
@@ -85,6 +85,14 @@
         },
         "site/sections/Blog/Post/CustomBlock.tsx": {
           "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CbG9nL1Bvc3QvQ3VzdG9tQmxvY2sudHN4",
+          "namespace": "site"
+        },
+        "site/sections/Blog/Post/Summary.tsx": {
+          "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CbG9nL1Bvc3QvU3VtbWFyeS50c3g=",
+          "namespace": "site"
+        },
+        "site/sections/Blog/Post/Definition.tsx": {
+          "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CbG9nL1Bvc3QvRGVmaW5pdGlvbi50c3g=",
           "namespace": "site"
         },
         "blog/sections/blocks/BlockImage.tsx": {
@@ -2038,24 +2046,17 @@
             "title": "Título da lista (usado no TOC)"
           },
           "items": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "text": {
-                  "type": "string",
-                  "title": "Texto"
-                },
-                "checked": {
-                  "type": "boolean",
-                  "nullable": true,
-                  "title": "Marcado como completo"
-                }
+            "anyOf": [
+              {
+                "type": "string"
               },
-              "required": [
-                "text"
-              ]
-            },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ],
             "title": "Itens"
           },
           "id": {
@@ -2098,24 +2099,31 @@
             "title": "Título (usado no TOC)"
           },
           "steps": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "title": {
-                  "type": "string",
-                  "title": "Título do passo"
-                },
-                "content": {
-                  "type": "string",
-                  "title": "Conteúdo HTML"
-                }
+            "anyOf": [
+              {
+                "type": "string"
               },
-              "required": [
-                "title",
-                "content"
-              ]
-            },
+              {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "title": "Título do passo"
+                    },
+                    "description": {
+                      "type": "string",
+                      "nullable": true,
+                      "title": "Descrição (HTML)"
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              }
+            ],
             "title": "Passos"
           },
           "id": {
@@ -2156,6 +2164,7 @@
             "type": "string",
             "enum": [
               "info",
+              "tip",
               "warning",
               "success",
               "summary",
@@ -2552,6 +2561,80 @@
               "site/sections/Blog/Post/CustomBlock.tsx"
             ],
             "default": "site/sections/Blog/Post/CustomBlock.tsx"
+          }
+        }
+      },
+      "c2l0ZS9zZWN0aW9ucy9CbG9nL1Bvc3QvU3VtbWFyeS50c3g=@Props": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "nullable": true,
+            "title": "Título (opcional; sem título, mostra \"Resumo\")"
+          },
+          "body": {
+            "type": "string",
+            "nullable": true,
+            "title": "Texto",
+            "format": "rich-text"
+          }
+        }
+      },
+      "c2l0ZS9zZWN0aW9ucy9CbG9nL1Bvc3QvU3VtbWFyeS50c3g=": {
+        "title": "site/sections/Blog/Post/Summary.tsx",
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CbG9nL1Bvc3QvU3VtbWFyeS50c3g=@Props"
+          }
+        ],
+        "required": [
+          "__resolveType"
+        ],
+        "properties": {
+          "__resolveType": {
+            "type": "string",
+            "enum": [
+              "site/sections/Blog/Post/Summary.tsx"
+            ],
+            "default": "site/sections/Blog/Post/Summary.tsx"
+          }
+        }
+      },
+      "c2l0ZS9zZWN0aW9ucy9CbG9nL1Bvc3QvRGVmaW5pdGlvbi50c3g=@Props": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "nullable": true,
+            "title": "Termo (opcional; sem termo, mostra \"Definição\")"
+          },
+          "body": {
+            "type": "string",
+            "nullable": true,
+            "title": "Definição",
+            "format": "rich-text"
+          }
+        }
+      },
+      "c2l0ZS9zZWN0aW9ucy9CbG9nL1Bvc3QvRGVmaW5pdGlvbi50c3g=": {
+        "title": "site/sections/Blog/Post/Definition.tsx",
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CbG9nL1Bvc3QvRGVmaW5pdGlvbi50c3g=@Props"
+          }
+        ],
+        "required": [
+          "__resolveType"
+        ],
+        "properties": {
+          "__resolveType": {
+            "type": "string",
+            "enum": [
+              "site/sections/Blog/Post/Definition.tsx"
+            ],
+            "default": "site/sections/Blog/Post/Definition.tsx"
           }
         }
       },
@@ -3794,7 +3877,7 @@
       },
       "c3BsaXQtdHJhZmZpYw==": {
         "title": "split-traffic",
-        "description": "A/B tests: each name with the percentage of visitors in it (0 off, 100 everyone); resolves to whether the visitor is in each. The type of the saved block experiments",
+        "description": "A/B tests: each name with the percentage of visitors in it (0 off, 100 everyone); a name parent/child takes that percentage of parent's visitors; resolves to whether the visitor is in each. The type of the saved block experiments",
         "icon": "flask",
         "additionalProperties": {
           "type": "integer",
@@ -4425,6 +4508,14 @@
             "inputSchema": "#/definitions/c2l0ZS9zZWN0aW9ucy9CbG9nL1Bvc3QvQ3VzdG9tQmxvY2sudHN4@Props"
           },
           {
+            "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CbG9nL1Bvc3QvU3VtbWFyeS50c3g=",
+            "inputSchema": "#/definitions/c2l0ZS9zZWN0aW9ucy9CbG9nL1Bvc3QvU3VtbWFyeS50c3g=@Props"
+          },
+          {
+            "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CbG9nL1Bvc3QvRGVmaW5pdGlvbi50c3g=",
+            "inputSchema": "#/definitions/c2l0ZS9zZWN0aW9ucy9CbG9nL1Bvc3QvRGVmaW5pdGlvbi50c3g=@Props"
+          },
+          {
             "$ref": "#/definitions/YmxvZy9zZWN0aW9ucy9ibG9ja3MvQmxvY2tJbWFnZS50c3g=",
             "inputSchema": "#/definitions/YmxvZy9zZWN0aW9ucy9ibG9ja3MvQmxvY2tJbWFnZS50c3g=@Props"
           },
@@ -4580,6 +4671,14 @@
           {
             "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CbG9nL1Bvc3QvQ3VzdG9tQmxvY2sudHN4",
             "inputSchema": "#/definitions/c2l0ZS9zZWN0aW9ucy9CbG9nL1Bvc3QvQ3VzdG9tQmxvY2sudHN4@Props"
+          },
+          {
+            "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CbG9nL1Bvc3QvU3VtbWFyeS50c3g=",
+            "inputSchema": "#/definitions/c2l0ZS9zZWN0aW9ucy9CbG9nL1Bvc3QvU3VtbWFyeS50c3g=@Props"
+          },
+          {
+            "$ref": "#/definitions/c2l0ZS9zZWN0aW9ucy9CbG9nL1Bvc3QvRGVmaW5pdGlvbi50c3g=",
+            "inputSchema": "#/definitions/c2l0ZS9zZWN0aW9ucy9CbG9nL1Bvc3QvRGVmaW5pdGlvbi50c3g=@Props"
           },
           {
             "$ref": "#/definitions/YmxvZy9zZWN0aW9ucy9ibG9ja3MvQmxvY2tJbWFnZS50c3g=",

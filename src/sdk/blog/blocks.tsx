@@ -121,6 +121,8 @@ export const CUSTOM_TYPES = {
   "post-call-to-action": "CallToAction",
   "post-faq": "Faq",
   "post-custom-block": "CustomBlock",
+  "post-summary": "Summary",
+  "post-definition": "Definition",
 } as const satisfies Record<string, keyof typeof CUSTOM_BLOCKS>;
 
 /** The descriptor name of each default block. */
