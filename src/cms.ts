@@ -58,7 +58,6 @@ export const cms = createCMS({
 
 /**
  * The client for this request: the version (a Studio draft or the release), the visitor and every
- * test and campaign as the worker decided them, so the page renders exactly what the page cache
- * keyed on and decides nothing again.
+ * test and campaign as the worker decided them, so the page decides nothing again.
  */
 export const client = async (request: Request) => contentClient(cms, request);

@@ -17,7 +17,7 @@ export const loadPage = createServerFn({ method: "GET" })
   )
   .handler(async ({ data }) => {
     const page = await openPage<BlockDescriptor>(data.href, getRequest());
-    // A client-side navigation's page data goes through the page cache too: never store it degraded
+    // A client-side navigation's page data says it's degraded too
     // (a document gets the header from the route's `headers`, `pageHeaders`).
     if (page.degraded) setResponseHeader(DEGRADED_HEADER, "true");
     return page;

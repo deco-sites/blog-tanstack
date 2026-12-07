@@ -1,9 +1,8 @@
-// The production worker (src/edge/worker.ts: createDecoWorker, the page cache, HEAD and the
+// The production worker (src/edge/worker.ts: createDecoWorker, HEAD and the
 // visitor cookie) in front of a stand-in for TanStack Start that does what the app's routes do: the
 // sitemap route's handler, or the page (`openPage`, every block settled) with the route's headers
-// (`pageHeaders`). With the fake delivery CDN and the in-memory Cache API: import this first.
+// (`pageHeaders`). With the fake delivery CDN: import this first.
 import "./fake-delivery";
-import { executionContext } from "./fake-cache";
 import { isRedirect } from "@tanstack/react-router";
 import { pageHeaders } from "../src/components/PageBlocks";
 import { blogWorker } from "../src/edge/worker";
@@ -33,13 +32,22 @@ async function app(request: Request): Promise<Response> {
   }
 }
 
-export const worker = blogWorker({ serverEntry: { fetch: app }, buildHash: "test" });
+export const worker = blogWorker({ serverEntry: { fetch: app }, });
 
-/** `worker.fetch`, body read and every `waitUntil` settled (a cache write included). */
+/** `worker.fetch`, body read and every `waitUntil` settled. */
 export async function request(href: string, init?: RequestInit) {
   const ctx = executionContext();
   const res = await worker.fetch(new Request(ORIGIN + href, init), {}, ctx);
   const body = await res.text();
   await ctx.settled();
   return { res, body };
+}
+
+/** An execution context whose `waitUntil` work a test can wait for. */
+function executionContext() {
+  const pending: Promise<unknown>[] = [];
+  return {
+    waitUntil: (promise: Promise<unknown>) => void pending.push(promise),
+    settled: () => Promise.allSettled(pending.splice(0)),
+  };
 }

@@ -1,2 +1,2 @@
-/** The build's id (`decoTanstack()` in vite.config.ts): part of the page cache's key. */
+/** The build's id (`decoTanstack()` in vite.config.ts). */
 declare const __BUILD_HASH__: string;

@@ -35,7 +35,7 @@ export function pageHref(path: string, search: Record<string, string> | undefine
 
 /**
  * `DEGRADED_HEADER` of @decocms/tanstack/worker (and /server, which a client module can't import):
- * a response with it set to "true" is never stored by the page cache (src/edge/page-cache.ts).
+ * a response with it set to "true" is never stored by a cache.
  */
 export const DEGRADED_HEADER = "x-deco-degraded";
 

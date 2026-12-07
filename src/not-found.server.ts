@@ -7,8 +7,8 @@ import { getRecordsByPath } from "./vendor/blog/core/records";
  * page, "/:slug", matches every one-segment path. A URL whose slug names no
  * post renders that page (it shows "post not found") with a 404 status.
  *
- * Reads the posts collection the post page reads anyway (once per revision,
- * src/vendor/blog/core/records.ts), inside the page's request state. When it
+ * Reads the posts collection the post page reads anyway
+ * (src/vendor/blog/core/records.ts), inside the page's request state. When it
  * can't be read, the answer is unknown: the page renders (its post section
  * fails on its own) and is marked degraded, so it is never cached.
  */

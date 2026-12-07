@@ -1,11 +1,11 @@
-// The CDN fetch budget, end to end through the worker (test/worker.ts: createDecoWorker, the page
-// cache, then the page) and the fake delivery CDN (test/fake-delivery.ts), in a cold process
+// The CDN fetch budget, end to end through the worker (test/worker.ts: createDecoWorker, then
+// the page) and the fake delivery CDN (test/fake-delivery.ts), in a cold process
 // (node:test runs each file in its own):
 //
 // - a cold page reads `latest.json` once, the page it routes to, the config blocks named in code
 //   (`site`, `deco-blog`) and the blog's collections it shows (posts, and on the post page the
 //   categories), each body once, and never another page's body. What the worker reads itself (the
-//   redirect lookup, the tests and campaigns, the page cache's revision) adds nothing to that;
+//   redirect lookup, the tests and campaigns) adds nothing to that;
 // - a warm request of the same revision reads nothing at all, whatever page it is;
 // - nothing ever calls `client.list()` (removed in @decocms/blocks 8.12: it throws).
 //
@@ -29,7 +29,6 @@ describe("CDN fetch budget", () => {
   it("cold home: 19 requests, the index, the home page, the named config blocks and the posts, once each", async () => {
     resetDeliveryLog();
     const res = await open("/");
-    assert.equal(res.headers.get("x-cache"), "MISS");
     const read = blockNamesRead();
     console.log(`[fetch-budget] cold "/": ${deliveryLog.length} delivery requests (${read.length} bodies + latest.json)`);
     assert.deepEqual(deliveryLog.filter((path) => path === "latest.json"), ["latest.json"]);
@@ -47,7 +46,7 @@ describe("CDN fetch budget", () => {
 
   it("warm: the same page reads nothing; another page reads only its own body", async () => {
     resetDeliveryLog();
-    assert.equal((await open("/")).headers.get("x-cache"), "HIT");
+    await open("/");
     await open("/?page=2");
     assert.deepEqual(deliveryLog, []);
     await open("/search?q=react");

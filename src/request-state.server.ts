@@ -26,7 +26,7 @@ export function runWithRequestState<T>(state: RequestState, fn: () => T): T {
 
 /**
  * Says the page renders without some content it needs (a read that failed and was caught, so the
- * page still renders): the page cache never stores it (`DEGRADED_HEADER`, src/edge/page-cache.ts).
+ * page still renders): no cache stores it (`DEGRADED_HEADER`).
  */
 export function markDegraded(): void {
   const state = storage.getStore();

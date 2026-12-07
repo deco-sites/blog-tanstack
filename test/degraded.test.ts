@@ -1,6 +1,5 @@
 // A page rendered without some content it needs (a CDN read that failed) still renders, but says
-// so (`degraded`, sent as `x-deco-degraded: true`), so the page cache never stores it
-// (src/edge/page-cache.ts, test/page-cache.test.ts). In a cold process: node:test runs each file
+// so (`degraded`, sent as `x-deco-degraded: true`), so no cache stores it. In a cold process: node:test runs each file
 // in its own.
 import { failingBlocks } from "./fake-delivery";
 import assert from "node:assert/strict";
