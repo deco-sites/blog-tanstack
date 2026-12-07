@@ -25,8 +25,10 @@ When you write or change a section in `src/sections/Blog/Post/`:
 - For a new look, create a section with a name of its own, as `Summary.tsx` and
   `Definition.tsx` do, and mark HTML props `@format rich-text` so Studio's form
   edits them as formatted text.
-- Register the section in `CUSTOM_BLOCKS` in `src/sdk/blog/blocks.tsx`, then run
-  `bun run generate`.
+- Register the section in `CUSTOM_BLOCKS` and `CUSTOM_TYPES` in
+  `src/sdk/blog/blocks.tsx`, its descriptor in `PostBodyBlock`
+  (`src/vendor/blog/types.ts`) and its saved type in `.deco/index.ts`, then run
+  `bunx deco schema`.
 
 When you write post content (`.deco/blocks/collections%2Fblog%2Fposts%2F*.json`),
 give each block the props its section's `Props` declares. Callout takes `info`,
@@ -35,6 +37,7 @@ Definition blocks.
 
 ## Section schema
 
-deco Studio's editor reads every section's form from `.deco/meta.gen.json`, so
-the file is committed. After changing a section, loader or app, run
-`bun run generate` and commit the regenerated file; CI fails when it is stale.
+deco Studio's editor reads every section's form from `.deco/schema.gen.json`,
+written by `deco schema` from `.deco/index.ts`, so the file is committed. After
+changing a section or loader, run `bunx deco schema` and commit the regenerated
+file; CI (`deco schema --check`) fails when it is stale.
